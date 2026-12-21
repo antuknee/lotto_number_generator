@@ -1,0 +1,19 @@
+  :root { --bg:#e9eefc; --card:#fff; --ink:#132257; --muted:#55608a; --accent:#d7263d; --ball:#ffd23f; color-scheme:light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0e1635; --card:#18234a; --ink:#eef1ff; --muted:#a9b3da; --accent:#ff5468; color-scheme:dark; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:32px 16px; }
+  h1 { font-size:2rem; line-height:1.15; margin:0 0 20px; }
+  .games, .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  button, select { font:inherit; color:var(--ink); background:var(--card); border:2px solid var(--ink); border-radius:8px; padding:8px 14px; cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--ink); color:var(--card); }
+  button:focus-visible, select:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .actions { margin:16px 0 24px; align-items:center; }
+  #generate { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; background:var(--card); border-radius:12px; padding:12px; margin-bottom:10px; }
+  .ball { width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#132257; background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--ball) 45%,#e0a800); animation:drop .35s ease-out backwards; }
+  @keyframes drop { from { transform:translateY(-12px); opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .ball { animation:none; } }
+  p { color:var(--muted); font-size:.9rem; }
