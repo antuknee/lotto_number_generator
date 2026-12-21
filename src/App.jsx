@@ -26,7 +26,11 @@ export default function App() {
 
   return (
     <main>
-      <h1>Lotto Number Generator</h1>
+      <header>
+        <div className="clover" aria-hidden="true">🍀</div>
+        <h1>Lucky Pick</h1>
+        <p>Choose your game and let luck do the picking.</p>
+      </header>
 
       <div className="games">
         {GAMES.map((g) => (
@@ -43,7 +47,7 @@ export default function App() {
             <option key={n} value={n}>{n}</option>
           ))}
         </select>
-        <button id="generate" onClick={() => generate()}>Generate numbers</button>
+        <button id="generate" onClick={() => generate()}>✨ Pick my lucky numbers</button>
         <button onClick={copy}>{copyLabel}</button>
       </div>
 
