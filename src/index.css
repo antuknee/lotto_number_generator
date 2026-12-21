@@ -16,6 +16,17 @@ button:focus-visible, select:focus-visible { outline:3px solid #fff; outline-off
 .ball { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#4a3300; border:2px solid #b98500;
   background:radial-gradient(circle at 35% 30%,#fffbe8 0 10%,var(--gold) 45%,#d99a00); animation:drop .4s ease-out backwards; }
 main > p { font-size:.85rem; opacity:.8; }
+
+/* Easter egg: Seven Clover Tap */
+.clover-button { background:none; border:0; padding:0; color:inherit; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+body:has(main.golden) { background:radial-gradient(circle at 50% 0,#8a6300,#4a3300 45%,#1f1500) fixed; }
+main.golden .row { border-color:var(--gold); box-shadow:0 0 18px #ffd45188; }
+main.golden .ball { border-color:#fff; box-shadow:0 0 14px var(--gold); }
+.egg-message { font-weight:600; color:var(--gold); }
+.clover-rain { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:10; }
+.clover-rain span { position:absolute; top:-2rem; font-size:1.5rem; animation:clover-fall linear forwards; }
+
 @keyframes drop { from { transform:translateY(-16px) rotate(-180deg); opacity:0; } }
 @keyframes sway { 0%,100% { transform:rotate(-10deg); } 50% { transform:rotate(10deg); } }
-@media (prefers-reduced-motion: reduce) { .ball, .clover { animation:none; } }
+@keyframes clover-fall { to { transform:translateY(110vh) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ball, .clover { animation:none; } .clover-rain { display:none; } }

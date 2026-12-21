@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { GAMES, drawSets, pad } from "./lotto.js";
+import { GAMES, CLOVERS, createTapCounter, drawSets, pad } from "./lotto.js";
 
 export default function App() {
   const [game, setGame] = useState(GAMES[0]);
   const [count, setCount] = useState(5);
   const [sets, setSets] = useState(() => drawSets(GAMES[0], 5));
   const [copyLabel, setCopyLabel] = useState("Copy");
+  const [golden, setGolden] = useState(false);
+  const [tapClover] = useState(() => createTapCounter());
 
   function generate(nextGame = game, nextCount = count) {
     setGame(nextGame);
@@ -25,11 +27,31 @@ export default function App() {
   }
 
   return (
-    <main>
+    <main className={golden ? "golden" : undefined}>
+      {golden && (
+        <div className="clover-rain" aria-hidden="true">
+          {CLOVERS.map((c, i) => (
+            <span
+              key={i}
+              style={{ left: c.left, animationDelay: c.delay, animationDuration: c.duration }}
+            >
+              🍀
+            </span>
+          ))}
+        </div>
+      )}
+
       <header>
-        <div className="clover" aria-hidden="true">🍀</div>
+        <div className="clover">
+          <button type="button" className="clover-button" aria-label="Lucky clover" onClick={() => tapClover() && setGolden((on) => !on)}>
+            🍀
+          </button>
+        </div>
         <h1>Lucky Pick</h1>
         <p>Choose your game and let luck do the picking.</p>
+        <p className="egg-message" role="status">
+          {golden ? "You found the lucky clover! (Odds still the same 😉)" : ""}
+        </p>
       </header>
 
       <div className="games">
@@ -43,7 +65,7 @@ export default function App() {
       <div className="actions">
         <label htmlFor="count">Sets</label>
         <select id="count" value={count} onChange={(e) => generate(game, Number(e.target.value))}>
-          {[1, 3, 5, 10].map((n) => (
+          {[1, 2, 3, 4, 5, 10].map((n) => (
             <option key={n} value={n}>{n}</option>
           ))}
         </select>

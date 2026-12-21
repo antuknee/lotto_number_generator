@@ -29,3 +29,29 @@ export const drawSets = (game, count) =>
   Array.from({ length: count }, () => draw(game));
 
 export const pad = (n) => String(n).padStart(2, "0");
+
+// Easter egg: Seven Clover Tap
+
+// Returns a function that is true on every 7th quick tap.
+// A pause longer than maxGap milliseconds restarts the count.
+export function createTapCounter(tapsNeeded = 7, maxGap = 1500) {
+  let taps = 0;
+  let lastTap = 0;
+
+  return function tap() {
+    const now = Date.now();
+    taps = now - lastTap < maxGap ? taps + 1 : 1;
+    lastTap = now;
+
+    if (taps < tapsNeeded) return false;
+    taps = 0;
+    return true;
+  };
+}
+
+// Positions and timing for the falling clovers
+export const CLOVERS = Array.from({ length: 24 }, (_, i) => ({
+  left: `${(i * 37) % 100}%`,
+  delay: `${(i % 8) * 0.15}s`,
+  duration: `${2.2 + (i % 5) * 0.3}s`,
+}));
